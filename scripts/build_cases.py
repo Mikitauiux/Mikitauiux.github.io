@@ -11,11 +11,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "11"  # bump when styles.css / main.js change so browsers drop cached copies
+V = "12"  # bump when styles.css / main.js change so browsers drop cached copies
 
 UI = {
     "en": dict(
-        nav=[("index.html#work", "Work"), ("slots.html", "Slots"), ("index.html#impact", "Impact"), ("index.html#experience", "Experience")],
+        nav=[("index.html#work", "Work"), ("slots.html", "Slots"), ("marketing.html", "Marketing"), ("index.html#impact", "Impact"), ("index.html#experience", "Experience")],
         contact="Contact", status="Open to work", back="← All work", case="Case", next="(Next case)",
         cursor_next="Next", contact_label="(Contact) — Got a product that should convert better?",
         talk=("Let's", "talk"), city="Wroclaw", case_study="Case study", cover="cover animation",
@@ -24,7 +24,7 @@ UI = {
         story=["Task", "Solution", "Result"],
     ),
     "ru": dict(
-        nav=[("index.html#work", "Работы"), ("slots.html", "Слоты"), ("index.html#impact", "Результаты"), ("index.html#experience", "Опыт")],
+        nav=[("index.html#work", "Работы"), ("slots.html", "Слоты"), ("marketing.html", "Маркетинг"), ("index.html#impact", "Результаты"), ("index.html#experience", "Опыт")],
         contact="Контакты", status="Открыт к работе", back="← Все работы", case="Кейс", next="(Следующий кейс)",
         cursor_next="Далее", contact_label="(Контакты) — Есть продукт, который должен конвертить лучше?",
         talk=("Пиши", "мне"), city="Вроцлав", case_study="Кейс", cover="анимация обложки",
@@ -452,8 +452,8 @@ for lang in ("en", "ru"):
 
 
 def sitemap():
-    """sitemap.xml: home, the Slots section (built by build_slots.py) and every case, each with its EN/RU alternates."""
-    slots = ["slots", "hot-queen", "candy-lab", "midnight-mail"]
+    """sitemap.xml: home, the Slots section (built by build_slots.py), Marketing (built by build_marketing.py) and every case, each with its EN/RU alternates."""
+    slots = ["slots", "hot-queen", "candy-lab", "midnight-mail", "marketing"]
     pairs = [("", "ru/", "1.0")] + [(f"{s}.html", f"ru/{s}.html", "0.8") for s in slots + [c["slug"] for c in CASES]]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

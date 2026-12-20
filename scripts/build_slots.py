@@ -11,20 +11,20 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "11"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
+V = "12"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
 CV = "https://drive.google.com/file/d/1NTE3bZizyj5bP6LSe6BAsHyuyQnJgQY2/view?usp=sharing"
 e = html.escape
 
 UI = {
     "en": dict(
-        nav=[("index.html#work", "Work"), ("slots.html", "Slots"), ("index.html#impact", "Impact"), ("index.html#experience", "Experience")],
+        nav=[("index.html#work", "Work"), ("slots.html", "Slots"), ("marketing.html", "Marketing"), ("index.html#impact", "Impact"), ("index.html#experience", "Experience")],
         contact="Contact", status="Open to work", back="← All slots", slot="Slot", next="(Next slot)", cursor_next="Next",
         contact_label="(Contact) — Need a slot game or game art?", talk=("Let's", "talk"), city="Wroclaw", mail="Email", cv="CV ↗",
         open="Open", open_case="Open the case →", gameplay="gameplay", phone="gameplay on a phone",
         note="Gameplay is recorded in demo mode: the amounts on screen are not real winnings. RTP is given by the games' outcome tables. For an 18+ audience.",
     ),
     "ru": dict(
-        nav=[("index.html#work", "Работы"), ("slots.html", "Слоты"), ("index.html#impact", "Результаты"), ("index.html#experience", "Опыт")],
+        nav=[("index.html#work", "Работы"), ("slots.html", "Слоты"), ("marketing.html", "Маркетинг"), ("index.html#impact", "Результаты"), ("index.html#experience", "Опыт")],
         contact="Контакты", status="Открыт к работе", back="← Все слоты", slot="Слот", next="(Следующий слот)", cursor_next="Далее",
         contact_label="(Контакты) — Нужен слот или игровой арт?", talk=("Пиши", "мне"), city="Вроцлав", mail="Почта", cv="Резюме ↗",
         open="Открыть", open_case="Открыть кейс →", gameplay="геймплей", phone="геймплей на телефоне",
@@ -290,14 +290,14 @@ def lines(title):
     return "".join(f'<span class="line"><span class="split">{e(w)}</span></span>' for w in title.split())
 
 
-def head(lang, path, title, desc, image, up, kind):
+def head(lang, path, title, desc, image, up, kind, hub=(HUB["title"], "slots.html"), genre="Slot game"):
     url, en_url, ru_url = f"{SITE}/{'ru/' if lang == 'ru' else ''}{path}", f"{SITE}/{path}", f"{SITE}/ru/{path}"
     w, h = Image.open(ROOT / image).size
     home = f"{SITE}/ru/" if lang == "ru" else f"{SITE}/"
-    crumbs = [("Mikita Yurkevich", home), (T(HUB["title"], lang), f"{home}slots.html")] + ([(title.split(" — ")[0], url)] if path != "slots.html" else [])
+    crumbs = [("Mikita Yurkevich", home), (T(hub[0], lang), f"{home}{hub[1]}")] + ([(title.split(" — ")[0], url)] if path != hub[1] else [])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": kind, "@id": url + "#work", "name": title.split(" — ")[0], "headline": title, "description": desc, "url": url,
-         "image": f"{SITE}/{image}", "inLanguage": lang, "genre": "Slot game",
+         "image": f"{SITE}/{image}", "inLanguage": lang, "genre": genre,
          "author": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Mikita Yurkevich", "url": f"{SITE}/"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]}
@@ -361,10 +361,10 @@ def nav(lang, path):
   </header>"""
 
 
-def footer(lang, up):
+def footer(lang, up, label=None):
     ui = UI[lang]
     return f"""  <footer class="contact" id="contact">
-    <p class="intro__label">{e(ui["contact_label"])}</p>
+    <p class="intro__label">{e(label or ui["contact_label"])}</p>
     <h2 class="contact__title"><span class="line"><span class="split">{e(ui["talk"][0])}</span></span><span class="line"><span class="split">{e(ui["talk"][1])}</span></span></h2>
     <div class="contact__cta">
       <a class="contact__btn" href="mailto:mikitauiux@gmail.com" data-magnetic><small>{e(ui["mail"])}</small><span>mikitauiux@gmail.com</span></a>
@@ -565,9 +565,10 @@ def hub_page(lang):
 {footer(lang, up)}'''
 
 
-for lang in ("en", "ru"):
-    out = ROOT if lang == "en" else ROOT / "ru"
-    (out / "slots.html").write_text(hub_page(lang), encoding="utf-8")
-    for i, s in enumerate(SLOTS):
-        (out / f'{s["slug"]}.html').write_text(slot_page(s, SLOTS[(i + 1) % len(SLOTS)], lang), encoding="utf-8")
-    print("wrote", lang, "slots.html +", ", ".join(s["slug"] for s in SLOTS))
+if __name__ == "__main__":
+    for lang in ("en", "ru"):
+        out = ROOT if lang == "en" else ROOT / "ru"
+        (out / "slots.html").write_text(hub_page(lang), encoding="utf-8")
+        for i, s in enumerate(SLOTS):
+            (out / f'{s["slug"]}.html').write_text(slot_page(s, SLOTS[(i + 1) % len(SLOTS)], lang), encoding="utf-8")
+        print("wrote", lang, "slots.html +", ", ".join(s["slug"] for s in SLOTS))

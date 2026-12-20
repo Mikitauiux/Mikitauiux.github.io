@@ -95,7 +95,7 @@ html.has-cursor .zoom, html.has-cursor .zoom * { cursor: auto !important; }
 .nav__lang a[aria-current] { background: var(--fg); color: #0a0a0b; opacity: 1; }
 .nav--dark .nav__lang { border-color: #0a0a0b33; }
 .nav--dark .nav__lang a[aria-current] { background: #0a0a0b; color: var(--accent); }
-@media (max-width: 1099px) and (min-width: 900px) { .nav__links { gap: 20px; } }
+@media (max-width: 1099px) and (min-width: 900px) { .nav__links { gap: 20px; } .nav .nav__status { display: none; } }
 @media (max-width: 479px) { .nav .nav__status { display: none; } .nav__right { gap: 12px; } }
 .nav__logo { font-family: var(--display); font-weight: 800; font-size: 20px; display: inline-block; }
 .nav__logo sup { font-size: 9px; }
@@ -211,9 +211,10 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 .hslots__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .hslot { display: block; }
 .hslot__media { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px; background: var(--bg-2); }
-.hslot__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.hslot:hover .hslot__media video { transform: scale(1.05); }
+.hslot__media video, .hslot__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.hslot:hover .hslot__media :is(video, img) { transform: scale(1.05); }
 .hslot .case__metric { white-space: nowrap; }
+.hslots--mk { background: #0b0b0e; }
 @media (max-width: 1099px) { .hslots__grid { grid-template-columns: 1fr; gap: 48px; } }
 
 /* ---------- Page transition curtain ---------- */
