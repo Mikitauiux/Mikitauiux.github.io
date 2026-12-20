@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "12"  # bump when styles.css / main.js change so browsers drop cached copies
+V = "14"  # bump when styles.css / main.js change so browsers drop cached copies
 
 UI = {
     "en": dict(

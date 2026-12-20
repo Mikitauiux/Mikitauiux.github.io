@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "12"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
+V = "14"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
 CV = "https://drive.google.com/file/d/1NTE3bZizyj5bP6LSe6BAsHyuyQnJgQY2/view?usp=sharing"
 e = html.escape
 
@@ -264,6 +264,10 @@ SLOTS = [
 ]
 
 
+BACK_HOME = ("← Home", "← На главную")
+NEXT = ("(Next section)", "(Следующий раздел)")
+
+
 def T(pair, lang):
     return pair[0] if lang == "en" else pair[1]
 
@@ -396,15 +400,26 @@ def stats(items, lang):
         f'<p class="stat__label">{e(T(label, lang))}</p></div>' for (p, n, s), label in items)
 
 
-def sec_head(idx, block, lang):
+def sec_head(idx, block, lang, name):
+    """Head of a slide, the same as on the case pages: "01 / Name", title, lead."""
     lead = f'\n      <p class="sl-sec__lead">{e(T(block["lead"], lang))}</p>' if block.get("lead") else ""
-    return (f'      <div class="section-head">\n        <p class="section-head__idx">({idx:02d})</p>\n'
-            f'        <h2 class="section-head__title">{T(block["title"], lang)}</h2>\n      </div>{lead}')
+    return (f'      <p class="sl-sec__idx">{idx:02d}<i>/</i>{e(name)}</p>\n'
+            f'      <h2 class="sl-sec__title">{T(block["title"], lang).replace("<br />", " ")}</h2>{lead}')
+
+
+def next_link(href, label, title, tagline, cursor):
+    return f'''    <section class="cs-next">
+      <a href="{href}" class="cs-next__link" data-transition data-cursor="{e(cursor)}">
+        <p class="intro__label">{e(label)}</p>
+        <h2 class="cs-next__title">{lines(title)}</h2>
+        <p class="cs-next__tagline">{e(tagline)} →</p>
+      </a>
+    </section>'''
 
 
 def block_html(slot, block, idx, lang, up):
     slug, kind, ui = slot["slug"], block["kind"], UI[lang]
-    out = [f'    <section class="sl-sec{" sl-sec--dim" if idx % 2 == 0 else ""}">', sec_head(idx, block, lang)]
+    out = ['    <section class="sl-sec">', sec_head(idx, block, lang, slot["title"])]
     if kind == "feats":
         out.append(f'      <ul class="sl-grid" style="--n:{block["n"]}">')
         for name, title, tag, text in block["items"]:
@@ -453,7 +468,7 @@ def slot_page(slot, nxt, lang):
 <head>
 {head(lang, f"{slug}.html", title, T(slot["card"], lang), f"assets/slots/{slug}/desk.jpg", up, "CreativeWork")}
 </head>
-<body class="cs-page sl-page" style="--cs:{slot["accent"]}">
+<body class="cs-page sl-page" style="--cs:{slot["accent"]};--c2:{slot["dark"]}">
 {nav(lang, f"{slug}.html")}
 
   <main>
@@ -481,17 +496,13 @@ def slot_page(slot, nxt, lang):
 {story}
     </section>
 
+    <div class="sl-slides">
 {blocks}
+    </div>
 
-    <p class="sl-note" style="padding-inline:var(--gutter)">{e(ui["note"])}</p>
+    <p class="sl-note">{e(ui["note"])}</p>
 
-    <section class="cs-next">
-      <a href="{nxt["slug"]}.html" class="cs-next__link" data-transition data-cursor="{e(ui["cursor_next"])}">
-        <p class="intro__label">{e(ui["next"])}</p>
-        <h2 class="cs-next__title">{lines(nxt["title"])}</h2>
-        <p class="cs-next__tagline">{e(T(nxt["tagline"], lang))} →</p>
-      </a>
-    </section>
+{next_link(f'{nxt["slug"]}.html', ui["next"], nxt["title"], T(nxt["tagline"], lang), ui["cursor_next"])}
   </main>
 
 {footer(lang, up)}'''
@@ -504,17 +515,17 @@ def hub_page(lang):
     cards = []
     for s in SLOTS:
         slug = s["slug"]
-        chips = "".join(f"<li>{e(T(c, lang))}</li>" for c in s["chips"])
+        chips = " · ".join(e(T(c, lang)) for c in s["chips"])
         cards.append(f'''      <article class="sl-card" style="--c1:{s["accent"]};--c2:{s["dark"]}">
-        <a class="sl-card__media" href="{slug}.html" data-transition data-cursor="{e(ui["open"])}" aria-label="{e(s["title"])}">
-          {video(slug, "desk", f"{s['title']} — {ui['gameplay']}", up, "metadata")}
+        <a class="sl-card__media case__link" href="{slug}.html" data-transition data-cursor="{e(ui["open"])}" aria-label="{e(s["title"])}">
+          <div class="case__media"><div class="case__parallax stage">{video(slug, "desk", f"{s['title']} — {ui['gameplay']}", up, "metadata")}</div></div>
         </a>
         <div class="sl-card__body">
           <span class="sl-card__num">{s["idx"]} · {s["year"]}</span>
-          <h2><a href="{slug}.html" data-transition>{img(slug, "logo", s["title"], up, "sl-card__logo")}</a></h2>
+          <h2 class="sl-card__title"><a href="{slug}.html" data-transition>{e(s["title"])}</a></h2>
           <p class="sl-card__text">{e(T(s["card"], lang))}</p>
-          <ul class="sl-chips">{chips}</ul>
-          <a class="sl-card__go" href="{slug}.html" data-transition>{e(ui["open_case"])}</a>
+          <p class="sl-card__facts">{chips}</p>
+          <a class="btn btn--ghost" data-magnetic href="{slug}.html" data-transition>{e(ui["open_case"])}</a>
         </div>
       </article>''')
     steps = "\n".join(f'        <li class="cap"><span class="cap__n">{i + 1:02d}</span><h3>{e(T(h, lang))}</h3><p>{e(T(p, lang))}</p></li>'
@@ -530,10 +541,11 @@ def hub_page(lang):
 {nav(lang, "slots.html")}
 
   <main>
-    <section class="cs-hero sl-hero">
+    <section class="cs-hero">
+      <a href="index.html" class="cs-back" data-transition data-fade>{e(T(BACK_HOME, lang))}</a>
       <div class="cs-hero__top" data-fade><span>{e(T(HUB["eyebrow"], lang))}</span><span>2026</span></div>
-      <h1 class="cs-hero__title sl-hero__title">{lines(name)}</h1>
-      <p class="sl-hero__lead" data-fade>{e(T(HUB["lead"], lang))}</p>
+      <h1 class="cs-hero__title">{lines(name)}</h1>
+      <p class="cs-hero__lead sl-hero__lead" data-fade>{e(T(HUB["lead"], lang))}</p>
       <div class="stats">
 {stats(HUB["stats"], lang)}
       </div>
@@ -553,13 +565,15 @@ def hub_page(lang):
       </ul>
       <div class="tools">
         <p class="intro__label">{e(T(HUB["how_label"], lang))}</p>
-        <p class="sl-card__text" style="max-width:56ch">{e(T(HUB["how"], lang))}</p>
+        <p class="sl-how">{e(T(HUB["how"], lang))}</p>
         <p class="intro__label">{e(T(HUB["tools_label"], lang))}</p>
         <ul>{tools}</ul>
       </div>
     </section>
 
-    <p class="sl-note" style="padding:0 var(--gutter) 72px">{e(ui["note"])}</p>
+    <p class="sl-note">{e(ui["note"])}</p>
+
+{next_link("marketing.html", T(NEXT, lang), T(("Marketing", "Маркетинг"), lang), T(("Banners, social posts, emails and a brandbook", "Баннеры, посты, письма и брендбук"), lang), ui["cursor_next"])}
   </main>
 
 {footer(lang, up)}'''

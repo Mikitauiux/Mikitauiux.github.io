@@ -203,19 +203,21 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 .case__media::after { content: ""; position: absolute; inset: 0; background: var(--c1); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease); opacity: .14; pointer-events: none; }
 .case__link:hover .case__media::after { transform: scaleY(1); }
 
-/* ---------- Home: slot games ---------- */
+/* ---------- Home: slot games, marketing ---------- */
+/* A work shown as a framed picture on the brand-coloured case cover */
+.stage { padding: 9%; }
+.stage video, .stage img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); transition: transform 1.2s var(--ease); }
+.stage video { aspect-ratio: 16 / 9; object-fit: cover; }
+.case__link:hover .stage > * { transform: scale(1.04); }
 .hslots { background: var(--bg); }
-.hslots .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
-.hslots__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 56px; }
-.hslots__desc { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; max-width: 44ch; color: #cfcec9; }
-.hslots__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
-.hslot { display: block; }
-.hslot__media { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px; background: var(--bg-2); }
-.hslot__media video, .hslot__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.hslot:hover .hslot__media :is(video, img) { transform: scale(1.05); }
+.hslots .section-head { margin-bottom: 32px; }
+.hslots__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 clamp(48px, 8vh, 96px) calc(25% + 18px); }
+.hslots__desc { color: var(--muted); max-width: 44ch; }
+.hslots__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .hslot .case__metric { white-space: nowrap; }
-.hslots--mk { background: #0b0b0e; }
-@media (max-width: 1099px) { .hslots__grid { grid-template-columns: 1fr; gap: 48px; } }
+@media (max-width: 1099px) and (min-width: 600px) { .hslots__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .hslots__top { margin-left: 0; } }
+@media (max-width: 599px) { .hslots__grid { grid-template-columns: 1fr; gap: 48px; } }
 
 /* ---------- Page transition curtain ---------- */
 .curtain { display: none; }
@@ -229,6 +231,8 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 .cs-hero__top { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .cs-hero__title { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 8.6vw, 180px); line-height: .92; letter-spacing: -.06em; }
 .cs-hero__title .split { white-space: nowrap; }
+/* Room for descenders inside the line mask: "Marketing", "games" */
+.cs-hero__title .line, .cs-next__title .line { padding-bottom: .16em; margin-bottom: -.12em; }
 .cs-hero__tagline { color: var(--cs); font-weight: 700; margin-top: 24px; font-size: clamp(16px, 1.4vw, 20px); }
 .cs-hero__lead { font-size: clamp(20px, 2.2vw, 34px); line-height: 1.3; letter-spacing: -.01em; max-width: 44ch; margin-top: 48px; }
 .cs-hero__actions { margin-top: 40px; }
@@ -272,16 +276,19 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 }
 
 /* ---------- Capabilities ---------- */
+/* Fixed tracks: every row is its own grid, so a long word must not widen its column.
+   The second column starts where .section-head (1fr 3fr) puts the title. */
+.caps, .exp { --row-cols: calc((100% - 24px) / 4) minmax(0, 1.55fr) minmax(0, 1fr); }
 .caps { background: var(--bg); }
 .caps__list { border-top: 1px solid var(--line); }
 .cap {
-  position: relative; display: grid; grid-template-columns: 1fr 1.6fr 1.4fr; gap: 24px; align-items: center;
+  position: relative; display: grid; grid-template-columns: var(--row-cols); gap: 24px; align-items: center;
   padding: 36px 0; border-bottom: 1px solid var(--line); overflow: hidden;
 }
 .cap__fill { position: absolute; inset: 0; background: var(--accent); clip-path: inset(0 0 100% 0); z-index: 0; pointer-events: none; }
 .cap > :not(.cap__fill) { position: relative; z-index: 1; transition: color .4s, transform .6s var(--ease); }
 .cap__n { color: var(--muted); font-size: 14px; }
-.cap h3 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.4vw, 52px); letter-spacing: -.03em; text-transform: uppercase; line-height: 1; }
+.cap h3 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.1vw, 50px); letter-spacing: -.03em; text-transform: uppercase; line-height: 1.1; }
 .cap p { color: var(--muted); max-width: 40ch; }
 @media (hover: hover) {
   .cap:hover > * { color: #000; }
@@ -291,7 +298,7 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 /* ---------- Experience ---------- */
 .exp { background: var(--bg); }
 .exp__list { border-top: 1px solid var(--line); }
-.exp__row { display: grid; grid-template-columns: 1fr 1.6fr 1.4fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.exp__row { display: grid; grid-template-columns: var(--row-cols); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .exp__years { color: var(--muted); font-size: 14px; }
 .exp__row h3 { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2vw, 30px); letter-spacing: -.02em; }
 .exp__co { color: var(--muted); }

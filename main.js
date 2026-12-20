@@ -263,6 +263,11 @@ if (!reduce) {
     });
   }
 
+  // Slots and marketing covers outside the pinned track: same reveal as the case covers
+  $$('.hslot .case__media, .sl-card .case__media').forEach(m => {
+    gsap.from(m, { clipPath: 'inset(0% 0% 100% 0% round 20px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: m.parentElement, start: 'top 85%' } });
+  });
+
   // Case page: cover grows to full width, shots rise in
   if ($('.cs-cover')) {
     gsap.fromTo('.cs-cover__frame', { scale: 0.86 }, {
@@ -270,7 +275,7 @@ if (!reduce) {
       scrollTrigger: { trigger: '.cs-cover', start: 'top bottom', end: 'top 15%', scrub: true }
     });
   }
-  $$('.cs-shot').forEach(shot => {
+  $$('.cs-shot, .sl-sec').forEach(shot => {
     gsap.from(shot, { y: 90, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: shot, start: 'top 92%' } });
   });
 }
