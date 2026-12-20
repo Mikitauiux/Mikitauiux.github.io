@@ -122,6 +122,8 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
   transition: background .3s;
 }
 .btn:hover { background: var(--fg); }
+.btn--ghost { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.btn--ghost:hover { color: #000; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -200,6 +202,19 @@ section { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }
 .case__metric { font-family: var(--display); font-weight: 800; color: var(--c1); font-size: 20px; }
 .case__media::after { content: ""; position: absolute; inset: 0; background: var(--c1); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease); opacity: .14; pointer-events: none; }
 .case__link:hover .case__media::after { transform: scaleY(1); }
+
+/* ---------- Home: slot games ---------- */
+.hslots { background: var(--bg); }
+.hslots .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+.hslots__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 56px; }
+.hslots__desc { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; max-width: 44ch; color: #cfcec9; }
+.hslots__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.hslot { display: block; }
+.hslot__media { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px; background: var(--bg-2); }
+.hslot__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.hslot:hover .hslot__media video { transform: scale(1.05); }
+.hslot .case__metric { white-space: nowrap; }
+@media (max-width: 1099px) { .hslots__grid { grid-template-columns: 1fr; gap: 48px; } }
 
 /* ---------- Page transition curtain ---------- */
 .curtain { display: none; }

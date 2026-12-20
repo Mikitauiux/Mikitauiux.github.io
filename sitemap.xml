@@ -15,6 +15,62 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/" />
   </url>
   <url>
+    <loc>https://mikitauiux.github.io/slots.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/slots.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/slots.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/slots.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/ru/slots.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/slots.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/slots.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/slots.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/hot-queen.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/hot-queen.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/hot-queen.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/hot-queen.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/ru/hot-queen.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/hot-queen.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/hot-queen.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/hot-queen.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/candy-lab.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/candy-lab.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/candy-lab.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/candy-lab.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/ru/candy-lab.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/candy-lab.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/candy-lab.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/candy-lab.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/midnight-mail.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/midnight-mail.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/midnight-mail.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/midnight-mail.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/ru/midnight-mail.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/midnight-mail.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/midnight-mail.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/midnight-mail.html" />
+  </url>
+  <url>
     <loc>https://mikitauiux.github.io/bookmaker.html</loc>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/bookmaker.html" />
