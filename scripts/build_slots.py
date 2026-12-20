@@ -4,6 +4,7 @@ slots.html (the hub) and one page per game. Edit the texts below, then run from 
 Art and video come from assets/slots/<game>/ (see scripts/prepare_slots.py). Needs Pillow.
 Every text is a pair (English, Russian).
 """
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -99,9 +100,9 @@ SLOTS = [
                  "Всё от первого наброска до сборки: правила и граф состояний, математическая модель с замороженными таблицами исходов, королева и символы, анимация по слоям, бриф на звук, HUD и клиент на PixiJS."))],
         blocks=[
             dict(kind="gal", n=3, title=("Pearls raise<br />the wave", "Жемчуг поднимает<br />волну"),
-                 lead=("The base game in three frames. The wave is the moment an ordinary spin can turn into a big one.",
-                       "Базовая игра в трёх кадрах. Волна — тот момент, когда рядовой спин может стать крупным."),
-                 items=[("wave-1", ("Pearls land", "Жемчуг падает"), ("They are counted through the whole spin.", "Он копится весь спин.")),
+                 lead=("The wave in three frames from the Siren's Song bonus. It is the moment an ordinary spin can turn into a big one.",
+                       "Волна в трёх кадрах из бонуса «Песнь сирены». Это тот момент, когда рядовой спин может стать крупным."),
+                 items=[("wave-1", ("The queen calls the wave", "Королева зовёт волну"), ("In the base game it takes three pearls, in this bonus it comes on every free spin.", "В базовой игре для этого нужны три жемчужины, в этом бонусе волна приходит каждый фриспин.")),
                         ("wave-2", ("The wave crosses the board", "Волна идёт по полю"), ("Cells behind it turn into one symbol with a multiplier.", "Клетки за ней становятся одним символом с множителем.")),
                         ("wave-3", ("The cluster pays", "Кластер платит"), ("Multipliers inside the cluster add up.", "Множители внутри кластера складываются."))]),
             dict(kind="feats", n=3, title=("One heroine,<br />three bonuses", "Одна героиня,<br />три бонуса"),
@@ -162,7 +163,9 @@ SLOTS = [
                  items=[("shot-loading", ("Loading screen", "Экран загрузки"), ("The doctor meets the player and the three cards explain the game.", "Доктор встречает игрока, три карточки объясняют игру.")),
                         ("shot-base", ("Base game", "Базовая игра"), ("7×7 board, tanks on the sides fill up as the round goes.", "Поле 7×7, баки по бокам наполняются по ходу раунда.")),
                         ("shot-menu", ("Bonus menu", "Меню бонусов"), ("Five offers on one screen, each with its price and a plain description.", "Пять предложений на одном экране, у каждого цена и простое описание.")),
+                        ("shot-portal-out", ("The shot", "Выстрел"), ("The scatters have landed: the doctor opens a portal under his feet and drops through it.", "Скаттеры собраны: доктор открывает портал у себя под ногами и проваливается в него.")),
                         ("shot-intro", ("Bonus intro", "Вход в бонус"), ("The rules of the bonus before the first spin.", "Правила бонуса перед первым спином.")),
+                        ("shot-portal-in", ("Into the bonus", "Попадание в бонус"), ("He falls out of a portal in the ceiling, already in the bonus room.", "Он выпадает из портала в потолке уже в комнате бонуса.")),
                         ("shot-bonus", ("Super Caramel", "Super Caramel"), ("Charges stay on the board and it heats up towards the end.", "Заряды остаются на поле, и к концу оно разогревается.")),
                         ("shot-win", ("Big win", "Крупный выигрыш"), ("The win title in the style of the game.", "Титул победы в стиле игры."))]),
             dict(kind="feats", n=3, title=("Bonuses<br />and features", "Бонусы<br />и фичи"),
@@ -234,10 +237,10 @@ SLOTS = [
                         ("sp-holly", ("Holly", "Остролист"), ("Multiplier", "Множитель"), ("Multiplies the prizes around it, from ×2 to ×20.", "Умножает призы вокруг себя, от ×2 до ×20.")),
                         ("sp-bag", ("Bag", "Мешок"), ("Collector", "Коллектор"), ("Collects all coins, then the cells reveal again.", "Собирает все монеты, после чего клетки открываются заново.")),
                         ("sp-horn", ("Post horn", "Почтовый рожок"), ("Booster", "Усилитель"), ("Adds a fixed amount to every coin of the first reveal.", "Добавляет прибавку к каждой монете первого открытия."))]),
-            dict(kind="gal", n=2, title=("Board<br />and win", "Поле<br />и победа"),
-                 lead=("The sorting on the board and the screen that closes a bonus.", "Сортировка на поле и экран, который закрывает бонус."),
-                 items=[("board", ("Sorting", "Сортировка"), ("Coins, a bag and marked cells waiting for their turn.", "Монеты, мешок и отмеченные клетки, которые ждут своей очереди."), "fit"),
-                        ("win", ("Bonus total", "Итог бонуса"), ("Midnight Delivery complete.", "Midnight Delivery завершён."), "fit")]),
+            dict(kind="gal", n=2, title=("The bonus<br />at work", "Бонус<br />в деле"),
+                 lead=("The screen that opens a delivery and the sorting that follows on the board.", "Экран, с которого начинается доставка, и сортировка на поле после него."),
+                 items=[("entry", ("Bonus start", "Начало бонуса"), ("The name of the delivery, the number of free spins and its rule.", "Название доставки, число фриспинов и её правило.")),
+                        ("board", ("Sorting", "Сортировка"), ("Marked cells open into coins, and the bags collect them.", "Отмеченные клетки открываются монетами, а мешки их собирают."))]),
             dict(kind="feats", n=3, title=("Three<br />deliveries", "Три<br />доставки"),
                  lead=("Each bonus gives 10 free spins. A stronger one can start from a weaker one: spins, marked cells and the total carry over.",
                        "Каждый бонус даёт 10 фриспинов. Более сильный может вырасти из слабого: спины, отмеченные клетки и сумма переносятся."),
@@ -276,16 +279,22 @@ def size(slug, name):
     return Image.open(ROOT / "assets" / "slots" / slug / name).size
 
 
+def ver(slug, name):
+    """Content hash for the URL: a replaced picture or video is never served from an old cache."""
+    return f"{name}?v=" + hashlib.md5((ROOT / "assets" / "slots" / slug / name).read_bytes()).hexdigest()[:8]
+
+
 def img(slug, name, alt, up, cls=""):
     w, h = size(slug, f"{name}.webp")
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="{up}assets/slots/{slug}/{name}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(alt)}" />'
+    return f'<img{c} src="{up}assets/slots/{slug}/{ver(slug, name + ".webp")}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(alt)}" />'
 
 
 def video(slug, name, label, up, preload="none"):
     w, h = size(slug, f"{name}.jpg")
-    base = f"{up}assets/slots/{slug}/{name}"
-    return (f'<video src="{base}.mp4" poster="{base}.jpg" width="{w}" height="{h}" muted loop playsinline '
+    base = f"{up}assets/slots/{slug}/"
+    mp4, jpg = ver(slug, f"{name}.mp4"), ver(slug, f"{name}.jpg")
+    return (f'<video src="{base}{mp4}" poster="{base}{jpg}" width="{w}" height="{h}" muted loop playsinline '
             f'preload="{preload}" data-autoplay aria-label="{e(label)}"></video>')
 
 
