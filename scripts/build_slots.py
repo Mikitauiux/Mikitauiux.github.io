@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "14"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
+V = "15"  # same number as in build_cases.py: bump when styles.css / slots.css / main.js change
 CV = "https://drive.google.com/file/d/1NTE3bZizyj5bP6LSe6BAsHyuyQnJgQY2/view?usp=sharing"
 e = html.escape
 
@@ -36,13 +36,13 @@ UI = {
 HUB = dict(
     title=("Slot games", "Слоты"),
     eyebrow=("(Slots) — game design, math, art, build", "(Слоты) — геймдизайн, математика, арт, сборка"),
-    lead=("Three slot games I took from the first idea to a playable build. Mechanics, math, art, animation, interface and code: the whole path is mine.",
-          "Три слота, которые я провёл от первой идеи до играбельной сборки. Механика, математика, арт, анимация, интерфейс и код: весь путь мой."),
-    desc=("Three slot games by Mikita Yurkevich: Hot Queen, Candy Lab and Midnight Mail. Mechanics, math, art, animation, UI and build, with gameplay video.",
-          "Три слота Микиты Юркевича: Hot Queen, Candy Lab и Midnight Mail. Механика, математика, арт, анимация, UI и сборка, с записью геймплея."),
-    stats=[(("", "3", ""), ("Games: two in production, one with a release build", "Игры: две в производстве, у одной готова релизная сборка")),
-           (("", "29", ""), ("Game modes with their own outcome tables", "Игровых режимов со своими таблицами исходов")),
-           (("", "100", " 000×"), ("Highest max win, in Hot Queen", "Самый большой максимальный выигрыш, в Hot Queen"))],
+    lead=("Four slot games I took from the first idea to a playable build. Mechanics, math, art, animation, interface and code: the whole path is mine.",
+          "Четыре слота, которые я провёл от первой идеи до играбельной сборки. Механика, математика, арт, анимация, интерфейс и код: весь путь мой."),
+    desc=("Four slot games by Mikita Yurkevich: Hot Queen, Gangsta Mob, Candy Lab and Midnight Mail. Mechanics, math, art, animation, UI and build, with gameplay video.",
+          "Четыре слота Микиты Юркевича: Hot Queen, Gangsta Mob, Candy Lab и Midnight Mail. Механика, математика, арт, анимация, UI и сборка, с записью геймплея."),
+    stats=[(("", "4", ""), ("Games, two of them approved by Stake", "Игры, две из них одобрены Stake")),
+           (("", "36", ""), ("Game modes with their own outcome tables", "Игровых режимов со своими таблицами исходов")),
+           (("", "50", " 000×"), ("Highest max win, in three of the four games", "Самый большой максимальный выигрыш, в трёх играх из четырёх"))],
     steps_title=("From idea<br />to release", "От идеи<br />до релиза"),
     steps=[
         (("Idea & mechanics", "Идея и механика"),
@@ -81,45 +81,56 @@ SLOTS = [
         tagline=("Underwater cluster slot. Concept, math, art, animation and build", "Подводный кластерный слот. Концепт, математика, арт, анимация и сборка"),
         card=("An underwater palace and its mistress. A 6×5 board with clusters and cascades, where pearls raise a wave that leaves multiplied symbols behind.",
               "Подводный дворец и его хозяйка. Поле 6×5 с кластерами и каскадами, где жемчуг поднимает волну, а она оставляет за собой символы с множителями."),
-        chips=[("In development", "В разработке"), ("6×5 clusters", "Кластеры 6×5"), ("100,000× max win", "Макс. выигрыш 100 000×"), ("3 bonuses", "3 бонуса")],
+        chips=[("Released on Stake", "Вышла на Stake"), ("6×5 clusters", "Кластеры 6×5"), ("50,000× max win", "Макс. выигрыш 50 000×"), ("3 bonuses", "3 бонуса")],
         lead=("Hot Queen is a slot about an underwater palace and its mistress. A 6×5 board with clusters and cascades, and one signature mechanic: pearls raise a wave that rolls across the board and turns ordinary cells into multiplied symbols.",
               "Hot Queen — слот о подводном дворце и его хозяйке. Поле 6×5 с кластерами и каскадами и одна фирменная механика: жемчуг поднимает волну, она проходит по полю и превращает обычные клетки в символы с множителями."),
         meta=[(("Role", "Роль"), SOLO), (("Format", "Формат"), ("6×5 cluster pays with cascades", "Кластеры 6×5 с каскадами")), PLATFORMS,
-              (("Status", "Статус"), ("In development: math is frozen, final screens in progress", "В разработке: математика заморожена, идут финальные экраны"))],
-        stats=[(("", "100", " 000×"), ("Max win, × bet", "Максимальный выигрыш, × ставки")),
-               (("96.", "35", "%"), ("RTP in every mode", "RTP в каждом режиме")),
+              (("Status", "Статус"), ("Released on Stake, December 2026", "Вышла на Stake в декабре 2026"))],
+        stats=[(("", "50", " 000×"), ("Max win, × bet", "Максимальный выигрыш, × ставки")),
+               (("96.", "70", "%"), ("RTP in every mode", "RTP в каждом режиме")),
                (("", "7", ""), ("Game modes, bonus purchases included", "Игровых режимов, включая покупку бонусов"))],
         story=[(("Idea", "Идея"),
-                ("An ocean slot that looks premium and has a hero the player remembers. The queen is not decoration: she reacts to the board, starts the wave and hosts every bonus.",
-                 "Морской слот, который выглядит дорого и в котором есть запоминающаяся героиня. Королева здесь не декорация: она реагирует на поле, запускает волну и ведёт каждый бонус.")),
+                ("An ocean slot with a hero the player remembers. The queen is not decoration: she watches the board, raises the wave with her staff and hosts every bonus.",
+                 "Морской слот с героиней, которую запоминают. Королева здесь не декорация: она следит за полем, поднимает волну жезлом и ведёт каждый бонус.")),
                (("Mechanic", "Механика"),
-                ("Pearls are collected through the whole spin, cascades included. Three pearls raise a wave: cells behind it become one symbol with a multiplier from ×2, and multipliers inside a cluster add up.",
-                 "Жемчуг копится весь спин, в том числе в каскадах. Три жемчужины поднимают волну: клетки за ней становятся одним символом с множителем от ×2, а множители внутри кластера складываются.")),
+                ("When three or more pearls lie on the board and no cluster is left, the wave comes. It turns the pearls and a few more cells into one symbol with ×2 on each, and multipliers inside a cluster add up.",
+                 "Когда на поле лежат три жемчужины или больше, а кластеров не осталось, приходит волна. Она превращает жемчуг и ещё несколько клеток в один символ с ×2 на каждом, а множители внутри кластера складываются.")),
                (("My part", "Что сделал я"),
-                ("Everything from the first sketch to the build: rules and state graph, math model with frozen outcome tables, the queen and the symbols, layered animation, sound brief, HUD and the PixiJS client.",
-                 "Всё от первого наброска до сборки: правила и граф состояний, математическая модель с замороженными таблицами исходов, королева и символы, анимация по слоям, бриф на звук, HUD и клиент на PixiJS."))],
+                ("Everything from the first sketch to the release: rules, a math model with frozen outcome tables, the queen and the symbols, layered animation, sound, interface and the PixiJS client.",
+                 "Всё от первого наброска до релиза: правила, математическая модель с замороженными таблицами исходов, королева и символы, анимация по слоям, звук, интерфейс и клиент на PixiJS."))],
         blocks=[
             dict(kind="gal", n=3, title=("Pearls raise<br />the wave", "Жемчуг поднимает<br />волну"),
-                 lead=("The wave in three frames from the Siren's Song bonus. It is the moment an ordinary spin can turn into a big one.",
-                       "Волна в трёх кадрах из бонуса «Песнь сирены». Это тот момент, когда рядовой спин может стать крупным."),
-                 items=[("wave-1", ("The queen calls the wave", "Королева зовёт волну"), ("In the base game it takes three pearls, in this bonus it comes on every free spin.", "В базовой игре для этого нужны три жемчужины, в этом бонусе волна приходит каждый фриспин.")),
-                        ("wave-2", ("The wave crosses the board", "Волна идёт по полю"), ("Cells behind it turn into one symbol with a multiplier.", "Клетки за ней становятся одним символом с множителем.")),
-                        ("wave-3", ("The cluster pays", "Кластер платит"), ("Multipliers inside the cluster add up.", "Множители внутри кластера складываются."))]),
+                 lead=("One base game spin in three frames. This is the moment an ordinary spin can turn into a big one.",
+                       "Один спин базовой игры в трёх кадрах. Это тот момент, когда рядовой спин может стать крупным."),
+                 items=[("wave-1", ("Pearls stay on the board", "Жемчуг остаётся на поле"), ("Three or more, and no cluster left to pay.", "Три или больше, и ни одного кластера.")),
+                        ("wave-2", ("The queen calls the wave", "Королева зовёт волну"), ("It crosses the board from left to right.", "Она проходит по полю слева направо.")),
+                        ("wave-3", ("The cluster pays", "Кластер платит"), ("The changed cells carry ×2, and the multipliers add up.", "Изменённые клетки несут ×2, и множители складываются."))]),
+            dict(kind="gal", n=2, title=("The whole look,<br />redrawn", "Весь стиль —<br />заново"),
+                 lead=("The first complete version looked soft and quiet, and symbols blended with the board. Before the release I redrew the queen, the symbols, the frame, the backgrounds and the lettering around one rule: large facets, clean colour, dark outline.",
+                       "Первая полная версия выглядела мягко и тихо, символы сливались с полем. Перед релизом я перерисовал королеву, символы, раму, фоны и надписи по одному правилу: крупные грани, чистый цвет, тёмный контур."),
+                 items=[("look-old", ("Before", "Было"), ("Siren's Song in the first version.", "«Песнь сирены» в первой версии.")),
+                        ("board-siren", ("Released", "В релизе"), ("The same bonus today.", "Тот же бонус сегодня."))]),
             dict(kind="feats", n=3, title=("One heroine,<br />three bonuses", "Одна героиня,<br />три бонуса"),
                  lead=("Face, crown and costume stay the same. Pose, prop and mood change with the bonus.",
                        "Лицо, корона и костюм остаются. Поза, предмет и настроение меняются вместе с бонусом."),
                  items=[("b-treasury", ("Treasury", "Сокровищница"), ("3 scatters", "3 скаттера"),
-                         ("A 5×3 board of chests. The collector takes everything in its row and column.", "Поле 5×3 с сундуками. Коллектор забирает всё в своей строке и столбце.")),
+                         ("Three respins on a 5×3 board. Every chest or collector brings them back, and a collector takes everything in its row and column.", "Три респина на поле 5×3. Каждый сундук или коллектор возвращает их, а коллектор забирает всё в своей строке и столбце.")),
                         ("b-siren", ("Siren's Song", "Песнь сирены"), ("4 scatters", "4 скаттера"),
-                         ("10 free spins. The power of the song grows from ×2 to ×10 and never resets.", "10 фриспинов. Сила песни растёт от ×2 до ×10 и не сбрасывается.")),
+                         ("10 free spins with a wave on each. The song starts at ×2 and doubles with every pearl, up to ×1024.", "10 фриспинов, в каждом волна. Песня начинается с ×2 и удваивается с каждой жемчужиной, до ×1024.")),
                         ("b-heart", ("Heart of the Ocean", "Сердце океана"), ("5 scatters", "5 скаттеров"),
-                         ("8 free spins to collect shells, then a finale board with prizes and multipliers.", "8 фриспинов на сбор раковин, затем финальное поле с призами и множителями."))]),
-            dict(kind="gal", n=5, h="420px", keep=True, title=("Finding<br />the queen", "Как нашлась<br />королева"),
-                 lead=("I started with a cartoon octopus, then moved to a human hero and kept changing the manner until the character became recognisable and fit for animation.",
-                       "Начал с мультяшного осьминога, потом ушёл к человеку и менял манеру, пока персонаж не стал узнаваемым и пригодным для анимации."),
+                         ("8 free spins to collect shells. Every two double the finale multiplier, up to ×1024.", "8 фриспинов на сбор раковин. Каждые две удваивают множитель финала, до ×1024."))]),
+            dict(kind="gal", n=3, title=("Each bonus is<br />its own place", "У каждого бонуса<br />своё место"),
+                 lead=("New light, new counters, new rules on the same board, so the player always knows where they are.",
+                       "Другой свет, другие счётчики, другие правила на том же поле: игрок всегда понимает, где он."),
+                 items=[("board-treasury", ("Treasury", "Сокровищница"), ("A collector pulls in the chests of its row and column.", "Коллектор стягивает сундуки своей строки и столбца.")),
+                        ("board-heart", ("Heart of the Ocean, the finale", "Финал «Сердца океана»"), ("Shells open one by one. A Tide opens the cells next to it.", "Раковины открываются по одной. Прилив открывает соседние клетки.")),
+                        ("board-pearl", ("Black Pearl", "Чёрная жемчужина"), ("A round with a single result: the lower the pearl sinks, the larger the win.", "Раунд с одним результатом: чем ниже опустится жемчужина, тем больше выигрыш."))]),
+            dict(kind="gal", n=6, h="380px", keep=True, title=("Finding<br />the queen", "Как нашлась<br />королева"),
+                 lead=("I started with a cartoon octopus, then moved to a human hero and kept changing the manner until the character became recognisable, matched the symbols and could be animated.",
+                       "Начал с мультяшного осьминога, потом ушёл к человеку и менял манеру, пока персонаж не стал узнаваемым, не совпал с символами и не стал пригоден для анимации."),
                  items=[("h-octopus", ("Octopus explorer", "Осьминог-исследователь"), None), ("h-first", ("The first queen", "Первая королева"), None),
-                        ("h-guardian", ("A more realistic guardian", "Более реалистичная хранительница"), None),
-                        ("h-gouache", ("A gouache test", "Проба гуаши"), None), ("h-gacha", ("The turn to anime", "Поворот к аниме"), None)]),
+                        ("h-guardian", ("A realistic guardian", "Реалистичная хранительница"), None), ("h-gacha", ("The turn to anime", "Поворот к аниме"), None),
+                        ("h-anime", ("The first version of the game", "Первая версия игры"), None, "fit"), ("queen", ("The released queen", "Королева в релизе"), None, "fit")]),
             dict(kind="strip", title=("Symbols", "Символы"),
                  lead=("Nine paying symbols and the pearl. Checked small and without colour, so they read on a phone.",
                        "Девять платящих символов и жемчужина. Проверял в мелком размере и без цвета, чтобы читались на телефоне."),
@@ -128,13 +139,88 @@ SLOTS = [
                  points=[(("Layouts", "Раскладки"), ("Desktop, popout window and phone, portrait included.", "Десктоп, popout-окно и телефон, включая портрет.")),
                          (("Controls", "Управление"), ("Turbo, autoplay, bonus menu with a confirmation step.", "Турбо, автоигра, меню бонусов с подтверждением покупки.")),
                          (("Honest client", "Честный клиент"), ("The game replays server outcomes and never calculates a win itself.", "Игра воспроизводит исходы сервера и сама выигрыш не считает."))]),
-            dict(kind="wins", title=("The win<br />grows", "Победа<br />растёт"),
-                 lead=("Big, Mega and Epic Win are lettered in the style of the game.", "Big, Mega и Epic Win нарисованы в стиле игры."),
-                 items=[("win-big", "Big Win", "44%"), ("win-mega", "Mega Win", "66%"), ("win-epic", "Epic Win", "88%")]),
+            dict(kind="gal", n=2, title=("The win<br />grows", "Победа<br />растёт"),
+                 lead=("Four levels, and each one adds colour, light and coins to the previous one.", "Четыре уровня, и каждый добавляет к прошлому цвет, свет и монеты."),
+                 items=[("win-big", ("Big Win", "Big Win"), None), ("win-mega", ("Mega Win", "Mega Win"), None),
+                        ("win-epic", ("Epic Win", "Epic Win"), None), ("win-max", ("Max Win", "Max Win"), ("50,000 × bet.", "50 000 × ставки."))]),
         ],
     ),
     dict(
-        slug="candy-lab", idx="02", accent="#ff5fb0", dark="#2a0a2e", year="2026", title="Candy Lab",
+        slug="gangsta-mob", idx="02", accent="#ffb52e", dark="#4a0f2a", year="2026", title="Gangsta Mob",
+        tagline=("Pigeon mafia cluster slot. Concept, math, art, animation and build", "Кластерный слот о голубиной мафии. Концепт, математика, арт, анимация и сборка"),
+        card=("A pigeon mafia with a baguette where the cigar should be. The crew flies over a 6×6 board and drops wild splats of up to ×100.",
+              "Голубиная мафия с багетом вместо сигары. Банда пролетает над полем 6×6 и роняет дикие кляксы с множителями до ×100."),
+        chips=[("Approved by Stake", "Одобрена Stake"), ("6×6 clusters", "Кластеры 6×6"), ("50,000× max win", "Макс. выигрыш 50 000×"), ("4 bonuses", "4 бонуса")],
+        lead=("Gangsta Mob is a slot about a pigeon boss and his crew. Five or more equal symbols side by side win on a 6×6 board, and the pigeons do what pigeons do: every splat they drop is wild and carries a multiplier.",
+              "Gangsta Mob — слот о голубином боссе и его банде. На поле 6×6 платят пять и больше одинаковых символов рядом, а голуби делают то, что делают голуби: каждая клякса работает как вайлд и несёт множитель."),
+        meta=[(("Role", "Роль"), SOLO), (("Format", "Формат"), ("6×6 cluster pays with cascades", "Кластеры 6×6 с каскадами")), PLATFORMS,
+              (("Status", "Статус"), ("Approved by Stake, December 2026", "Одобрена Stake в декабре 2026"))],
+        stats=[(("", "50", " 000×"), ("Max win, × bet", "Максимальный выигрыш, × ставки")),
+               (("96.", "70", "%"), ("RTP in every mode", "RTP в каждом режиме")),
+               (("×", "100", ""), ("Top multiplier of a single splat", "Наибольший множитель одной кляксы"))],
+        story=[(("Idea", "Идея"),
+                ("Mafia films played by city pigeons. Bread is the money, a bakery is the headquarters, and the Don solves every problem by eating it.",
+                 "Мафиозное кино в исполнении городских голубей. Хлеб здесь вместо денег, пекарня вместо штаба, а Дон решает любую проблему тем, что съедает её.")),
+               (("Mechanic", "Механика"),
+                ("One idea feeds the whole game. A pigeon drops up to three splats from ×2 to ×100, and splats in one group multiply each other. After an empty spin a flock may raid the board, and a raid always wins.",
+                 "Вся игра растёт из одной идеи. Голубь роняет до трёх клякс от ×2 до ×100, и кляксы в одной группе перемножаются. После пустого спина на поле может налететь стая, и налёт всегда приносит выигрыш.")),
+               (("My part", "Что сделал я"),
+                ("Everything: rules, a math model with an independent recount, the Don and his crew, nine symbols, backgrounds, animation in code, music and effects, interface, the client and the launch trailer.",
+                 "Всё: правила, математическая модель с независимым пересчётом, Дон и его банда, девять символов, фоны, анимация в коде, музыка и эффекты, интерфейс, клиент и трейлер к запуску."))],
+        blocks=[
+            dict(kind="gal", n=3, title=("A raid<br />saves the spin", "Налёт<br />спасает спин"),
+                 lead=("One base game spin in three frames: nothing, then pigeons, then a win.",
+                       "Один спин базовой игры в трёх кадрах: ничего, потом голуби, потом выигрыш."),
+                 items=[("raid-1", ("The flock arrives", "Прилетает стая"), ("After an empty spin it may drop 4 to 6 splats at once.", "После пустого спина она может сбросить сразу от 4 до 6 клякс.")),
+                        ("raid-2", ("Splats join a group", "Кляксы входят в группу"), ("A splat is wild and works for every group it touches.", "Клякса — это вайлд, она работает на каждую группу рядом.")),
+                        ("raid-3", ("Multipliers multiply", "Множители перемножаются"), ("Several splats in one group multiply each other.", "Несколько клякс в одной группе умножают друг друга."))]),
+            dict(kind="feats", n=4, title=("Four bonuses,<br />four different games", "Четыре бонуса,<br />четыре разные игры"),
+                 lead=("No bonus is a stronger copy of another one. Each has its own rule and its own scene.",
+                       "Ни один бонус не повторяет другой в усиленном виде. У каждого своё правило и своя сцена."),
+                 items=[("b-don", ("The Don Eats", "The Don Eats"), ("3 bonus pigeons", "3 голубя BONUS"),
+                         ("Bread stays on the board. A bell sends the Don to eat a whole column, multiplied by his belly.", "Хлеб остаётся на поле. Звонок зовёт Дона, и он съедает целый столбец с умножением на живот.")),
+                        ("b-flock", ("Drop Squad", "Drop Squad"), ("4 bonus pigeons", "4 голубя BONUS"),
+                         ("10 free spins. Splats stay to the end, and a second hit doubles them.", "10 фриспинов. Кляксы остаются до конца, повторное попадание удваивает их.")),
+                        ("b-giant", ("Big Baby", "Big Baby"), ("5 bonus pigeons", "5 голубей BONUS"),
+                         ("A giant wild chick grows with wins, up to ×100. At 6×6 she fills the board for the max win.", "Гигантский дикий птенец растёт от выигрышей, до ×100. На размере 6×6 он занимает всё поле, и это максимальный выигрыш.")),
+                        ("b-secret", ("Black Pigeon", "Black Pigeon"), ("3 secret pigeons", "3 голубя SECRET"),
+                         ("The hidden one: it cannot be bought directly. A splat in every column from the first spin.", "Скрытый бонус: напрямую его не купить. Клякса в каждом столбце с первого спина."))]),
+            dict(kind="gal", n=3, title=("The city<br />after dark", "Город<br />после заката"),
+                 lead=("Every mode has its own place, light and way in.", "У каждого режима своё место, свет и вход."),
+                 items=[("shot-don", ("The Don's dining room", "Столовая Дона"), ("His neck reaches over the board and he eats from above.", "Шея тянется над полем, и Дон ест сверху.")),
+                        ("shot-flock", ("Drop Squad over the roofs", "Drop Squad над крышами"), ("Pilots in leather helmets work above the clouds.", "Лётчики в шлемах работают над облаками.")),
+                        ("shot-giant", ("The nest", "Гнездо"), ("Each new size breaks her belt.", "С каждым новым размером лопается ремень.")),
+                        ("shot-secret", ("Black Pigeon", "Black Pigeon"), ("The picture glitches, the lights go out and the crew turns black.", "Картинка сбоит, свет гаснет, и банда становится чёрной.")),
+                        ("shot-random", ("Random pigeon", "Голубь RANDOM"), ("He opens one of the four bonuses, the hidden one included.", "Открывает один из четырёх бонусов, в том числе скрытый.")),
+                        ("shot-egg", ("Golden Egg", "Golden Egg"), ("A round with a single result. The Don breaks the egg and shows what is inside.", "Раунд с одним результатом. Дон разбивает яйцо и показывает, что внутри."))]),
+            dict(kind="gal", n=3, title=("From noir<br />to cartoon", "От нуара<br />к мультфильму"),
+                 lead=("The first Don wore a pinstripe suit in a dark alley. Next to Hot Queen the whole scene looked grey, so I threw the whole set away and drew it again: flat colour, one shadow, thick outline, one joke per character.",
+                       "Первый Дон стоял в тёмном переулке в костюме в полоску. Рядом с Hot Queen вся сцена выглядела серой. Я выбросил весь набор и нарисовал заново: плоский цвет, одна тень, толстый контур, у каждого персонажа одна шутка."),
+                 items=[("look-1", ("First frame", "Первый кадр"), ("Dark, detailed, hard to read.", "Темно, подробно, трудно прочитать.")),
+                        ("look-2", ("The noir Don", "Дон из нуара"), ("The hero got better, the scene did not.", "Герой стал лучше, сцена нет.")),
+                        ("look-3", ("The game", "Игра"), ("New hero, symbols and light.", "Новые герой, символы и свет."))]),
+            dict(kind="strip", title=("Nine suspects<br />and three pigeons", "Девять подозреваемых<br />и три голубя"),
+                 lead=("A crooked cop with a croissant moustache, an informer with a taped mouth, a toast in a basin of cement. A plain object with no joke did not make it into the set.",
+                       "Продажный полицейский с усами-круассаном, доносчик с заклеенным ртом, тост в тазу с цементом. Предмет без шутки в набор не попадал."),
+                 items=["s-cat", "s-toast", "s-rat", "s-foot", "s-case", "s-cup", "s-die", "s-cap", "s-knuck", "p-bonus", "p-secret", "p-random"]),
+            dict(kind="gal", n=1, title=("Alive,<br />layer by layer", "Живые,<br />слой за слоем"),
+                 lead=("Each symbol is cut into parts and moved by code, so blinks, steam and trembling never repeat in step.",
+                       "Каждый символ разрезан на части и двигается кодом, поэтому моргание, пар и дрожь не повторяются в такт."),
+                 items=[("showcase", ("Symbols: layers, movement, win", "Символы: слои, движение, выигрыш"), ("The whole set as it lives in the game.", "Весь набор так, как он живёт в игре."))]),
+            dict(kind="duo", title=PHONE_TITLE,
+                 points=[(("Phone first", "Телефон отдельно"), ("The portrait scene is composed separately: the board takes the full width and the Don looks over it.", "Вертикальная сцена собрана отдельно: поле занимает всю ширину, а Дон выглядывает из-за него.")),
+                         (("Controls", "Управление"), ("Turbo, autoplay, replay and recovery of an unfinished round.", "Турбо, автоигра, повтор и восстановление незавершённого раунда.")),
+                         (("Honest client", "Честный клиент"), ("The game replays server outcomes and never calculates a win itself.", "Игра воспроизводит исходы сервера и сама выигрыш не считает."))]),
+            dict(kind="gal", n=3, title=("The win<br />grows", "Победа<br />растёт"),
+                 lead=("Wings, baguettes and bread instead of coins. The Don watches the count and reacts to every level.", "Крылья, багеты и хлеб вместо монет. Дон следит за счётом и реагирует на каждый уровень."),
+                 items=[("win-big", ("Big Win", "Big Win"), None), ("win-mega", ("Mega Win", "Mega Win"), None), ("win-epic", ("Epic Win", "Epic Win"), None)]),
+            dict(kind="gal", n=1, title=("Launch<br />trailer", "Трейлер<br />к запуску"),
+                 lead=("Twenty seconds cut to the game's own music. The scenes are filmed from the game itself.", "Двадцать секунд под музыку самой игры. Сцены сняты с самой игры."),
+                 items=[("trailer", ("Gangsta Mob, launch trailer", "Gangsta Mob, трейлер"), ("Plays without sound on this page.", "На этой странице идёт без звука."))]),
+        ],
+    ),
+    dict(
+        slug="candy-lab", idx="03", accent="#ff5fb0", dark="#2a0a2e", year="2026", title="Candy Lab",
         tagline=("Candy laboratory cluster slot. Art direction, UI/UX, mechanics and math", "Кластерный слот о кондитерской лаборатории. Арт-дирекшен, UI/UX, механика и математика"),
         card=("A candy laboratory with a mad doctor in charge. A 7×7 board where cells remember their wins and charge their multiplier up to ×64.",
               "Кондитерская лаборатория, где хозяйничает безумный доктор. Поле 7×7, где клетки запоминают выигрыши и копят множитель до ×64."),
@@ -208,7 +294,7 @@ SLOTS = [
         ],
     ),
     dict(
-        slug="midnight-mail", idx="03", accent="#ff7a5c", dark="#1c1029", year="2026", title="Midnight Mail",
+        slug="midnight-mail", idx="04", accent="#ff7a5c", dark="#1c1029", year="2026", title="Midnight Mail",
         tagline=("Winter post office cluster slot. Concept, math, art, animation and build", "Кластерный слот о зимней почте. Концепт, математика, арт, анимация и сборка"),
         card=("A snowy night at the post office. After the cascades a second game begins: marked cells are sorted into coins, multipliers and collector bags.",
               "Снежная ночь на почте. После каскадов начинается вторая игра: отмеченные клетки сортируются в монеты, множители и мешки-коллекторы."),
@@ -296,6 +382,11 @@ def video(slug, name, label, up, preload="none"):
     mp4, jpg = ver(slug, f"{name}.mp4"), ver(slug, f"{name}.jpg")
     return (f'<video src="{base}{mp4}" poster="{base}{jpg}" width="{w}" height="{h}" muted loop playsinline '
             f'preload="{preload}" data-autoplay aria-label="{e(label)}"></video>')
+
+
+def media(slug, name, alt, up):
+    """A gallery picture, or a silent looping video when <name>.mp4 exists."""
+    return video(slug, name, alt, up) if (ROOT / "assets" / "slots" / slug / f"{name}.mp4").exists() else img(slug, name, alt, up)
 
 
 def lines(title):
@@ -441,7 +532,7 @@ def block_html(slot, block, idx, lang, up):
         for name, title, text, *fit in block["items"]:
             alt = T(title, lang) + (". " + T(text, lang) if text else "")
             cap = f'<b>{e(T(title, lang))}</b>' + (e(T(text, lang)) if text else "")
-            out.append(f'        <figure class="sl-fig{" sl-fig--fit" if fit else ""}"><div class="sl-fig__frame">{img(slug, name, alt, up)}</div>'
+            out.append(f'        <figure class="sl-fig{" sl-fig--fit" if fit else ""}"><div class="sl-fig__frame">{media(slug, name, alt, up)}</div>'
                        f'<figcaption>{cap}</figcaption></figure>')
         out.append("      </div>")
     elif kind == "strip":
@@ -520,7 +611,7 @@ def slot_page(slot, nxt, lang):
 def hub_page(lang):
     ui, up = UI[lang], "../" if lang == "ru" else ""
     name = T(HUB["title"], lang)
-    title = f'{name} — Hot Queen, Candy Lab, Midnight Mail | Mikita Yurkevich'
+    title = f'{name} — {", ".join(s["title"] for s in SLOTS)} | Mikita Yurkevich'
     cards = []
     for s in SLOTS:
         slug = s["slug"]

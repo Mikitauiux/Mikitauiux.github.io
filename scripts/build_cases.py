@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mikitauiux.github.io"
-V = "14"  # bump when styles.css / main.js change so browsers drop cached copies
+V = "15"  # bump when styles.css / main.js change so browsers drop cached copies
 
 UI = {
     "en": dict(
@@ -453,7 +453,7 @@ for lang in ("en", "ru"):
 
 def sitemap():
     """sitemap.xml: home, the Slots section (built by build_slots.py), Marketing (built by build_marketing.py) and every case, each with its EN/RU alternates."""
-    slots = ["slots", "hot-queen", "candy-lab", "midnight-mail", "marketing"]
+    slots = ["slots", "hot-queen", "gangsta-mob", "candy-lab", "midnight-mail", "marketing"]
     pairs = [("", "ru/", "1.0")] + [(f"{s}.html", f"ru/{s}.html", "0.8") for s in slots + [c["slug"] for c in CASES]]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

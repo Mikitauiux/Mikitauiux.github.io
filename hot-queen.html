@@ -32,9 +32,9 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://mikitauiux.github.io/hot-queen.html#work", "name": "Hot Queen", "headline": "Hot Queen — Underwater cluster slot. Concept, math, art, animation and build | Mikita Yurkevich", "description": "An underwater palace and its mistress. A 6×5 board with clusters and cascades, where pearls raise a wave that leaves multiplied symbols behind.", "url": "https://mikitauiux.github.io/hot-queen.html", "image": "https://mikitauiux.github.io/assets/slots/hot-queen/desk.jpg", "inLanguage": "en", "genre": "Slot game", "author": {"@type": "Person", "@id": "https://mikitauiux.github.io/#person", "name": "Mikita Yurkevich", "url": "https://mikitauiux.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mikita Yurkevich", "item": "https://mikitauiux.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Slot games", "item": "https://mikitauiux.github.io/slots.html"}, {"@type": "ListItem", "position": 3, "name": "Hot Queen", "item": "https://mikitauiux.github.io/hot-queen.html"}]}]}</script>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts.css?v=14" />
-  <link rel="stylesheet" href="styles.css?v=14" />
-  <link rel="stylesheet" href="slots.css?v=14" />
+  <link rel="stylesheet" href="fonts.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="slots.css?v=15" />
 </head>
 <body class="cs-page sl-page" style="--cs:#4fd8e6;--c2:#062a36">
   <div class="curtain" aria-hidden="true"></div>
@@ -70,83 +70,105 @@
         <div data-fade><dt>Role</dt><dd>Solo: game design, math, art direction, animation, UI, build</dd></div>
         <div data-fade><dt>Format</dt><dd>6×5 cluster pays with cascades</dd></div>
         <div data-fade><dt>Platforms</dt><dd>Desktop · Mobile · Stake Engine</dd></div>
-        <div data-fade><dt>Status</dt><dd>In development: math is frozen, final screens in progress</dd></div>
+        <div data-fade><dt>Status</dt><dd>Released on Stake, December 2026</dd></div>
       </dl>
       <div class="stats">
-        <div class="stat"><p class="stat__num" data-prefix="" data-to="100" data-suffix=" 000×">100 000×</p><p class="stat__label">Max win, × bet</p></div>
-        <div class="stat"><p class="stat__num" data-prefix="96." data-to="35" data-suffix="%">96.35%</p><p class="stat__label">RTP in every mode</p></div>
+        <div class="stat"><p class="stat__num" data-prefix="" data-to="50" data-suffix=" 000×">50 000×</p><p class="stat__label">Max win, × bet</p></div>
+        <div class="stat"><p class="stat__num" data-prefix="96." data-to="70" data-suffix="%">96.70%</p><p class="stat__label">RTP in every mode</p></div>
         <div class="stat"><p class="stat__num" data-prefix="" data-to="7" data-suffix="">7</p><p class="stat__label">Game modes, bonus purchases included</p></div>
       </div>
     </section>
 
     <section class="cs-cover sl-cover">
       <div class="cs-cover__frame">
-        <video src="assets/slots/hot-queen/desk.mp4?v=af4248f7" poster="assets/slots/hot-queen/desk.jpg?v=e135160d" width="1920" height="1080" muted loop playsinline preload="metadata" data-autoplay aria-label="Hot Queen — gameplay"></video>
+        <video src="assets/slots/hot-queen/desk.mp4?v=747e7327" poster="assets/slots/hot-queen/desk.jpg?v=ce1c592a" width="1920" height="1080" muted loop playsinline preload="metadata" data-autoplay aria-label="Hot Queen — gameplay"></video>
       </div>
     </section>
 
     <section class="cs-story">
-        <div class="cs-story__item" data-fade><h2 class="cs-story__label">Idea</h2><p>An ocean slot that looks premium and has a hero the player remembers. The queen is not decoration: she reacts to the board, starts the wave and hosts every bonus.</p></div>
-        <div class="cs-story__item" data-fade><h2 class="cs-story__label">Mechanic</h2><p>Pearls are collected through the whole spin, cascades included. Three pearls raise a wave: cells behind it become one symbol with a multiplier from ×2, and multipliers inside a cluster add up.</p></div>
-        <div class="cs-story__item" data-fade><h2 class="cs-story__label">My part</h2><p>Everything from the first sketch to the build: rules and state graph, math model with frozen outcome tables, the queen and the symbols, layered animation, sound brief, HUD and the PixiJS client.</p></div>
+        <div class="cs-story__item" data-fade><h2 class="cs-story__label">Idea</h2><p>An ocean slot with a hero the player remembers. The queen is not decoration: she watches the board, raises the wave with her staff and hosts every bonus.</p></div>
+        <div class="cs-story__item" data-fade><h2 class="cs-story__label">Mechanic</h2><p>When three or more pearls lie on the board and no cluster is left, the wave comes. It turns the pearls and a few more cells into one symbol with ×2 on each, and multipliers inside a cluster add up.</p></div>
+        <div class="cs-story__item" data-fade><h2 class="cs-story__label">My part</h2><p>Everything from the first sketch to the release: rules, a math model with frozen outcome tables, the queen and the symbols, layered animation, sound, interface and the PixiJS client.</p></div>
     </section>
 
     <div class="sl-slides">
     <section class="sl-sec">
       <p class="sl-sec__idx">01<i>/</i>Hot Queen</p>
       <h2 class="sl-sec__title">Pearls raise the wave</h2>
-      <p class="sl-sec__lead">The wave in three frames from the Siren&#x27;s Song bonus. It is the moment an ordinary spin can turn into a big one.</p>
+      <p class="sl-sec__lead">One base game spin in three frames. This is the moment an ordinary spin can turn into a big one.</p>
       <div class="sl-gal" style="--n:3">
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-1.webp?v=6380c0ec" width="860" height="974" loading="lazy" decoding="async" alt="The queen calls the wave. In the base game it takes three pearls, in this bonus it comes on every free spin." /></div><figcaption><b>The queen calls the wave</b>In the base game it takes three pearls, in this bonus it comes on every free spin.</figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-2.webp?v=a6cc7025" width="860" height="974" loading="lazy" decoding="async" alt="The wave crosses the board. Cells behind it turn into one symbol with a multiplier." /></div><figcaption><b>The wave crosses the board</b>Cells behind it turn into one symbol with a multiplier.</figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-3.webp?v=293b37a8" width="860" height="974" loading="lazy" decoding="async" alt="The cluster pays. Multipliers inside the cluster add up." /></div><figcaption><b>The cluster pays</b>Multipliers inside the cluster add up.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-1.webp?v=2090cc2f" width="1600" height="900" loading="lazy" decoding="async" alt="Pearls stay on the board. Three or more, and no cluster left to pay." /></div><figcaption><b>Pearls stay on the board</b>Three or more, and no cluster left to pay.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-2.webp?v=27d36ea7" width="1600" height="900" loading="lazy" decoding="async" alt="The queen calls the wave. It crosses the board from left to right." /></div><figcaption><b>The queen calls the wave</b>It crosses the board from left to right.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/wave-3.webp?v=c4b9f148" width="1600" height="900" loading="lazy" decoding="async" alt="The cluster pays. The changed cells carry ×2, and the multipliers add up." /></div><figcaption><b>The cluster pays</b>The changed cells carry ×2, and the multipliers add up.</figcaption></figure>
       </div>
     </section>
 
     <section class="sl-sec">
       <p class="sl-sec__idx">02<i>/</i>Hot Queen</p>
-      <h2 class="sl-sec__title">One heroine, three bonuses</h2>
-      <p class="sl-sec__lead">Face, crown and costume stay the same. Pose, prop and mood change with the bonus.</p>
-      <ul class="sl-grid" style="--n:3">
-        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-treasury.webp?v=eab3611d" width="884" height="745" loading="lazy" decoding="async" alt="" /></div><h3>Treasury</h3><p>A 5×3 board of chests. The collector takes everything in its row and column.</p><small>3 scatters</small></li>
-        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-siren.webp?v=c70247b1" width="1344" height="756" loading="lazy" decoding="async" alt="" /></div><h3>Siren&#x27;s Song</h3><p>10 free spins. The power of the song grows from ×2 to ×10 and never resets.</p><small>4 scatters</small></li>
-        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-heart.webp?v=efb22469" width="1152" height="864" loading="lazy" decoding="async" alt="" /></div><h3>Heart of the Ocean</h3><p>8 free spins to collect shells, then a finale board with prizes and multipliers.</p><small>5 scatters</small></li>
-      </ul>
-    </section>
-
-    <section class="sl-sec">
-      <p class="sl-sec__idx">03<i>/</i>Hot Queen</p>
-      <h2 class="sl-sec__title">Finding the queen</h2>
-      <p class="sl-sec__lead">I started with a cartoon octopus, then moved to a human hero and kept changing the manner until the character became recognisable and fit for animation.</p>
-      <div class="sl-gal sl-gal--keep" style="--n:5;--h:420px">
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-octopus.webp?v=73397d61" width="1218" height="1292" loading="lazy" decoding="async" alt="Octopus explorer" /></div><figcaption><b>Octopus explorer</b></figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-first.webp?v=72072dcb" width="933" height="1400" loading="lazy" decoding="async" alt="The first queen" /></div><figcaption><b>The first queen</b></figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-guardian.webp?v=275e4124" width="646" height="1400" loading="lazy" decoding="async" alt="A more realistic guardian" /></div><figcaption><b>A more realistic guardian</b></figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-gouache.webp?v=c6fef282" width="1050" height="1400" loading="lazy" decoding="async" alt="A gouache test" /></div><figcaption><b>A gouache test</b></figcaption></figure>
-        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-gacha.webp?v=ae2ae7d9" width="1050" height="1400" loading="lazy" decoding="async" alt="The turn to anime" /></div><figcaption><b>The turn to anime</b></figcaption></figure>
+      <h2 class="sl-sec__title">The whole look, redrawn</h2>
+      <p class="sl-sec__lead">The first complete version looked soft and quiet, and symbols blended with the board. Before the release I redrew the queen, the symbols, the frame, the backgrounds and the lettering around one rule: large facets, clean colour, dark outline.</p>
+      <div class="sl-gal" style="--n:2">
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/look-old.webp?v=c94388be" width="1600" height="900" loading="lazy" decoding="async" alt="Before. Siren&#x27;s Song in the first version." /></div><figcaption><b>Before</b>Siren&#x27;s Song in the first version.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/board-siren.webp?v=22667a0a" width="1600" height="900" loading="lazy" decoding="async" alt="Released. The same bonus today." /></div><figcaption><b>Released</b>The same bonus today.</figcaption></figure>
       </div>
     </section>
 
     <section class="sl-sec">
-      <p class="sl-sec__idx">04<i>/</i>Hot Queen</p>
-      <h2 class="sl-sec__title">Symbols</h2>
-      <p class="sl-sec__lead">Nine paying symbols and the pearl. Checked small and without colour, so they read on a phone.</p>
-      <ul class="sl-strip">
-        <li><img src="assets/slots/hot-queen/pearl.webp?v=08cff069" width="233" height="231" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s8.webp?v=564fc744" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s7.webp?v=566a92f4" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s6.webp?v=82e32546" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s5.webp?v=a40fbe07" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s4.webp?v=5d62f819" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s3.webp?v=de7ef850" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s2.webp?v=637bf99c" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s1.webp?v=d8150f08" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
-        <li><img src="assets/slots/hot-queen/s0.webp?v=8048d9e5" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+      <p class="sl-sec__idx">03<i>/</i>Hot Queen</p>
+      <h2 class="sl-sec__title">One heroine, three bonuses</h2>
+      <p class="sl-sec__lead">Face, crown and costume stay the same. Pose, prop and mood change with the bonus.</p>
+      <ul class="sl-grid" style="--n:3">
+        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-treasury.webp?v=62f586f5" width="1254" height="1254" loading="lazy" decoding="async" alt="" /></div><h3>Treasury</h3><p>Three respins on a 5×3 board. Every chest or collector brings them back, and a collector takes everything in its row and column.</p><small>3 scatters</small></li>
+        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-siren.webp?v=afb74ff0" width="1254" height="1254" loading="lazy" decoding="async" alt="" /></div><h3>Siren&#x27;s Song</h3><p>10 free spins with a wave on each. The song starts at ×2 and doubles with every pearl, up to ×1024.</p><small>4 scatters</small></li>
+        <li class="sl-feat"><div class="sl-feat__art"><img src="assets/slots/hot-queen/b-heart.webp?v=19bd95d1" width="1024" height="1024" loading="lazy" decoding="async" alt="" /></div><h3>Heart of the Ocean</h3><p>8 free spins to collect shells. Every two double the finale multiplier, up to ×1024.</p><small>5 scatters</small></li>
       </ul>
     </section>
 
     <section class="sl-sec">
+      <p class="sl-sec__idx">04<i>/</i>Hot Queen</p>
+      <h2 class="sl-sec__title">Each bonus is its own place</h2>
+      <p class="sl-sec__lead">New light, new counters, new rules on the same board, so the player always knows where they are.</p>
+      <div class="sl-gal" style="--n:3">
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/board-treasury.webp?v=65e3fa83" width="1600" height="900" loading="lazy" decoding="async" alt="Treasury. A collector pulls in the chests of its row and column." /></div><figcaption><b>Treasury</b>A collector pulls in the chests of its row and column.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/board-heart.webp?v=54f648aa" width="1600" height="900" loading="lazy" decoding="async" alt="Heart of the Ocean, the finale. Shells open one by one. A Tide opens the cells next to it." /></div><figcaption><b>Heart of the Ocean, the finale</b>Shells open one by one. A Tide opens the cells next to it.</figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/board-pearl.webp?v=95ff7d46" width="1600" height="900" loading="lazy" decoding="async" alt="Black Pearl. A round with a single result: the lower the pearl sinks, the larger the win." /></div><figcaption><b>Black Pearl</b>A round with a single result: the lower the pearl sinks, the larger the win.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sl-sec">
       <p class="sl-sec__idx">05<i>/</i>Hot Queen</p>
+      <h2 class="sl-sec__title">Finding the queen</h2>
+      <p class="sl-sec__lead">I started with a cartoon octopus, then moved to a human hero and kept changing the manner until the character became recognisable, matched the symbols and could be animated.</p>
+      <div class="sl-gal sl-gal--keep" style="--n:6;--h:380px">
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-octopus.webp?v=73397d61" width="1218" height="1292" loading="lazy" decoding="async" alt="Octopus explorer" /></div><figcaption><b>Octopus explorer</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-first.webp?v=72072dcb" width="933" height="1400" loading="lazy" decoding="async" alt="The first queen" /></div><figcaption><b>The first queen</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-guardian.webp?v=275e4124" width="646" height="1400" loading="lazy" decoding="async" alt="A realistic guardian" /></div><figcaption><b>A realistic guardian</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-gacha.webp?v=ae2ae7d9" width="1050" height="1400" loading="lazy" decoding="async" alt="The turn to anime" /></div><figcaption><b>The turn to anime</b></figcaption></figure>
+        <figure class="sl-fig sl-fig--fit"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/h-anime.webp?v=e27cdd64" width="693" height="1600" loading="lazy" decoding="async" alt="The first version of the game" /></div><figcaption><b>The first version of the game</b></figcaption></figure>
+        <figure class="sl-fig sl-fig--fit"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/queen.webp?v=c63a3156" width="1030" height="1600" loading="lazy" decoding="async" alt="The released queen" /></div><figcaption><b>The released queen</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sl-sec">
+      <p class="sl-sec__idx">06<i>/</i>Hot Queen</p>
+      <h2 class="sl-sec__title">Symbols</h2>
+      <p class="sl-sec__lead">Nine paying symbols and the pearl. Checked small and without colour, so they read on a phone.</p>
+      <ul class="sl-strip">
+        <li><img src="assets/slots/hot-queen/pearl.webp?v=71be0862" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s8.webp?v=93563ba5" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s7.webp?v=2c0bfcd1" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s6.webp?v=6c8e8343" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s5.webp?v=b79f7851" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s4.webp?v=629f72c8" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s3.webp?v=f902da89" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s2.webp?v=ee38cdbd" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s1.webp?v=1eb3e6ea" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+        <li><img src="assets/slots/hot-queen/s0.webp?v=58145163" width="256" height="256" loading="lazy" decoding="async" alt="" /></li>
+      </ul>
+    </section>
+
+    <section class="sl-sec">
+      <p class="sl-sec__idx">07<i>/</i>Hot Queen</p>
       <h2 class="sl-sec__title">Same game in the hand</h2>
       <div class="sl-duo">
         <ul class="sl-points">
@@ -154,18 +176,19 @@
           <li><b>Controls</b><span>Turbo, autoplay, bonus menu with a confirmation step.</span></li>
           <li><b>Honest client</b><span>The game replays server outcomes and never calculates a win itself.</span></li>
         </ul>
-        <div class="sl-phone"><video src="assets/slots/hot-queen/phone.mp4?v=919e1060" poster="assets/slots/hot-queen/phone.jpg?v=eebf686a" width="860" height="1864" muted loop playsinline preload="none" data-autoplay aria-label="Hot Queen — gameplay on a phone"></video></div>
+        <div class="sl-phone"><video src="assets/slots/hot-queen/phone.mp4?v=9e614c52" poster="assets/slots/hot-queen/phone.jpg?v=72da896e" width="860" height="1864" muted loop playsinline preload="none" data-autoplay aria-label="Hot Queen — gameplay on a phone"></video></div>
       </div>
     </section>
 
     <section class="sl-sec">
-      <p class="sl-sec__idx">06<i>/</i>Hot Queen</p>
+      <p class="sl-sec__idx">08<i>/</i>Hot Queen</p>
       <h2 class="sl-sec__title">The win grows</h2>
-      <p class="sl-sec__lead">Big, Mega and Epic Win are lettered in the style of the game.</p>
-      <div class="sl-wins">
-        <img style="width:44%" src="assets/slots/hot-queen/win-big.webp?v=a0d099d0" width="1300" height="336" loading="lazy" decoding="async" alt="Big Win" />
-        <img style="width:66%" src="assets/slots/hot-queen/win-mega.webp?v=f3b42c61" width="1300" height="324" loading="lazy" decoding="async" alt="Mega Win" />
-        <img style="width:88%" src="assets/slots/hot-queen/win-epic.webp?v=5736ba54" width="1300" height="352" loading="lazy" decoding="async" alt="Epic Win" />
+      <p class="sl-sec__lead">Four levels, and each one adds colour, light and coins to the previous one.</p>
+      <div class="sl-gal" style="--n:2">
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/win-big.webp?v=34139aef" width="1600" height="900" loading="lazy" decoding="async" alt="Big Win" /></div><figcaption><b>Big Win</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/win-mega.webp?v=24576cbe" width="1600" height="900" loading="lazy" decoding="async" alt="Mega Win" /></div><figcaption><b>Mega Win</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/win-epic.webp?v=4aeb4974" width="1600" height="900" loading="lazy" decoding="async" alt="Epic Win" /></div><figcaption><b>Epic Win</b></figcaption></figure>
+        <figure class="sl-fig"><div class="sl-fig__frame"><img src="assets/slots/hot-queen/win-max.webp?v=dc62a097" width="1600" height="900" loading="lazy" decoding="async" alt="Max Win. 50,000 × bet." /></div><figcaption><b>Max Win</b>50,000 × bet.</figcaption></figure>
       </div>
     </section>
     </div>
@@ -173,10 +196,10 @@
     <p class="sl-note">Gameplay is recorded in demo mode: the amounts on screen are not real winnings. RTP is given by the games&#x27; outcome tables. For an 18+ audience.</p>
 
     <section class="cs-next">
-      <a href="candy-lab.html" class="cs-next__link" data-transition data-cursor="Next">
+      <a href="gangsta-mob.html" class="cs-next__link" data-transition data-cursor="Next">
         <p class="intro__label">(Next slot)</p>
-        <h2 class="cs-next__title"><span class="line"><span class="split">Candy</span></span><span class="line"><span class="split">Lab</span></span></h2>
-        <p class="cs-next__tagline">Candy laboratory cluster slot. Art direction, UI/UX, mechanics and math →</p>
+        <h2 class="cs-next__title"><span class="line"><span class="split">Gangsta</span></span><span class="line"><span class="split">Mob</span></span></h2>
+        <p class="cs-next__tagline">Pigeon mafia cluster slot. Concept, math, art, animation and build →</p>
       </a>
     </section>
   </main>
@@ -202,6 +225,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=14"></script>
+  <script src="main.js?v=15"></script>
 </body>
 </html>

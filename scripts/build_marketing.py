@@ -6,7 +6,7 @@ Every text is a pair (English, Russian).
 """
 import hashlib
 from PIL import Image
-from build_slots import BACK_HOME, HUB, NEXT, ROOT, T, UI, e, footer, head, lines, nav, next_link, sec_head, stats
+from build_slots import BACK_HOME, HUB, NEXT, ROOT, SLOTS, T, UI, e, footer, head, lines, nav, next_link, sec_head, stats
 
 TITLE = ("Marketing", "Маркетинг")
 DESC = ("Marketing design by Mikita Yurkevich for bookmaker.XYZ and Caswino: key visuals, banners, social posts, emails and a brandbook.",
@@ -166,7 +166,7 @@ def page(lang):
 
     <p class="sl-note">{e(T(NOTE, lang))}</p>
 
-{next_link("slots.html", T(NEXT, lang), T(HUB["title"], lang), T(("Hot Queen, Candy Lab, Midnight Mail", "Hot Queen, Candy Lab, Midnight Mail"), lang), UI[lang]["cursor_next"])}
+{next_link("slots.html", T(NEXT, lang), T(HUB["title"], lang), ", ".join(s["title"] for s in SLOTS), UI[lang]["cursor_next"])}
   </main>
 
 {footer(lang, up, T(CONTACT, lang))}'''

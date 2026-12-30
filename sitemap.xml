@@ -43,6 +43,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/hot-queen.html" />
   </url>
   <url>
+    <loc>https://mikitauiux.github.io/gangsta-mob.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/gangsta-mob.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/gangsta-mob.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/gangsta-mob.html" />
+  </url>
+  <url>
+    <loc>https://mikitauiux.github.io/ru/gangsta-mob.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/gangsta-mob.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mikitauiux.github.io/ru/gangsta-mob.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikitauiux.github.io/gangsta-mob.html" />
+  </url>
+  <url>
     <loc>https://mikitauiux.github.io/candy-lab.html</loc>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mikitauiux.github.io/candy-lab.html" />

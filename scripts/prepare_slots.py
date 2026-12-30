@@ -1,30 +1,44 @@
-"""Copies art and video of the three slot games into assets/slots/<game>/.
+"""Copies art and video of the slot games into assets/slots/<game>/.
 
 The sources live next to this repo on the author's machine (../showcase, ../ai-creator-portfolio,
-../candy-lab, ../ocean-slot, ../slots-capture). Run only when the source art changes:
-    python scripts/prepare_slots.py
+../candy-lab, ../ocean-slot, ../New Slot, ../slots-capture). Run only when the source art changes,
+for every game or only for the named ones:
+    python scripts/prepare_slots.py [hot-queen ...]
 Needs Pillow. Images are saved as WebP no wider than 1600 px; video files are copied as they are.
 """
 import shutil
+import sys
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT.parent
 OUT = ROOT / "assets" / "slots"
-SHOW, PORT, CANDY, HQ, CAP = "showcase/", "ai-creator-portfolio/", "candy-lab/assets/", "ocean-slot/client/main-game/public/assets/hq/", "slots-capture/hd/"
+SHOW, PORT, CANDY, HQ, CAP = "showcase/", "ai-creator-portfolio/", "candy-lab/assets/", "ocean-slot/client/main-game/public/assets/", "slots-capture/hd/"
+HQ_ART, GM, GM_ART = "ocean-slot/art/anim/tide-gemini/", "New Slot/client/public/game/info/", "New Slot/art/"
 
 FILES = {
     "hot-queen": {
-        "logo": SHOW + "art/hq-logo.webp", "queen": SHOW + "deck/queen-full.webp",
-        "desk.mp4": CAP + "hot-queen.mp4", "desk.jpg": CAP + "hot-queen.jpg",
+        "desk.mp4": CAP + "hot-queen-web.mp4", "desk.jpg": CAP + "hot-queen.jpg",
         "phone.mp4": CAP + "hot-queen-phone.mp4", "phone.jpg": CAP + "hot-queen-phone.jpg",
-        "b-siren": PORT + "img/hq-siren.webp", "b-treasury": PORT + "img/hq-treasury.webp", "b-heart": PORT + "img/hq-heart.webp",
+        **{n: CAP + f"hq12/{n}.jpg" for n in ("wave-1", "wave-2", "wave-3", "look-old", "board-siren", "board-treasury", "board-heart", "board-pearl",
+                                              "win-big", "win-mega", "win-epic", "win-max")},
+        "b-siren": HQ_ART + "15-queen-singing-v4.png", "b-treasury": HQ_ART + "16-queen-treasure-v4.png", "b-heart": HQ_ART + "queen-shell-heart-v4.png",
         "h-octopus": PORT + "img/hq-octopus.webp", "h-first": PORT + "img/hq-queen-first.webp", "h-guardian": PORT + "img/hq-guardian.webp",
-        "h-gouache": PORT + "img/hq-gouache.webp", "h-gacha": PORT + "img/hq-gacha.webp",
-        "wave-1": CAP + "hq-wave-1.png", "wave-2": CAP + "hq-wave-2.png", "wave-3": CAP + "hq-wave-3.png",
-        "win-big": SHOW + "deck/hq-big.webp", "win-mega": SHOW + "deck/hq-mega.webp", "win-epic": SHOW + "deck/hq-epic.webp",
-        **{f"s{i}": HQ + f"sym{i}.webp" for i in range(9)}, "pearl": SHOW + "deck/pearl.webp",
+        "h-gacha": PORT + "img/hq-gacha.webp", "h-anime": SHOW + "deck/queen-full.webp", "queen": HQ_ART + "15-queen-v1-x2.png",
+        **{f"s{i}": HQ + f"info-tide/sym{i}.webp" for i in range(9)}, "pearl": HQ + "info-tide/pearl.webp",
+    },
+    "gangsta-mob": {
+        "desk.mp4": CAP + "gangsta-mob-web.mp4", "desk.jpg": CAP + "gangsta-mob.jpg",
+        "phone.mp4": CAP + "gangsta-mob-phone.mp4", "phone.jpg": CAP + "gangsta-mob-phone.jpg",
+        "trailer.mp4": CAP + "gangsta-mob-trailer.mp4", "trailer.jpg": CAP + "gangsta-mob-trailer.jpg",
+        "showcase.mp4": CAP + "gangsta-mob-showcase.mp4", "showcase.jpg": CAP + "gangsta-mob-showcase.jpg",
+        **{n: CAP + f"gm/{n}.jpg" for n in ("raid-1", "raid-2", "raid-3", "shot-don", "shot-flock", "shot-giant", "shot-secret", "shot-random", "shot-egg",
+                                            "win-big", "win-mega", "win-epic")},
+        **{f"b-{n}": GM + f"card-{n}.webp" for n in ("don", "flock", "giant", "secret")},
+        "look-1": GM_ART + "concepts/keyframe-draft-v0.1.png", "look-2": GM_ART + "concepts/keyframe-v0.5.png", "look-3": CAP + "gm/look-3.png",
+        **{f"s-{n}": GM + f"{n}.webp" for n in ("cat", "toast", "rat", "foot", "case", "cup", "die", "cap", "knuck")},
+        **{f"p-{n}": GM + f"{n}.webp" for n in ("bonus", "secret", "random")},
     },
     "candy-lab": {
         "logo": SHOW + "art/candy-logo.webp",
@@ -50,6 +64,8 @@ FILES = {
 }
 
 for game, files in FILES.items():
+    if sys.argv[1:] and game not in sys.argv[1:]:
+        continue
     (OUT / game).mkdir(parents=True, exist_ok=True)
     for name, src in files.items():
         src = SRC / src
@@ -61,6 +77,8 @@ for game, files in FILES.items():
             continue
         im = Image.open(src)
         im = im.convert("RGBA") if "A" in im.getbands() or im.mode == "P" else im.convert("RGB")
+        if name == "queen":  # the file has wide empty margins
+            im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 8)).getbbox())
         im.thumbnail((1600, 1600))
         im.save(OUT / game / f"{name}.webp", quality=86, method=5)
     print(game, len(files), "files")
